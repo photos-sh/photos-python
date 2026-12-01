@@ -633,6 +633,10 @@ class Photos(BaseClient):
         exclude: Union[Point, Sequence[Point], None] = None,
         box: Optional[Rect] = None,
         pick: Optional[Pick] = None,
+        single: Optional[bool] = None,
+        smooth: Optional[float] = None,
+        shift: Optional[float] = None,
+        hardness: Optional[float] = None,
         mask: Optional[bool] = None,
         crop: Optional[bool] = None,
         padding: Optional[int] = None,
@@ -645,6 +649,20 @@ class Photos(BaseClient):
         ``point`` is one ``(x, y)`` on the object or several, ``exclude`` the
         points that must stay outside it, and ``box`` an
         ``(x, y, width, height)`` around it. Give ``point`` and/or ``box``.
+
+        - ``single``: treat everything selected as one object. The model can
+          see a bottle in front of its gift box as two objects and leave a
+          faint line where they meet, which ``hardness`` turns into a cut;
+          with ``single`` that line and gaps narrower than about 12 pixels on
+          a 2000 pixel photo are closed, and the inside is made opaque. The
+          outline stays where it was.
+        - ``smooth``: irons out ripples in the outline, 0 (the API's default)
+          to 10; from about 4 it rounds small corners.
+        - ``shift``: moves the outline, -10 to 10 pixels: inward when
+          negative, outward when positive.
+        - ``hardness``: makes the edge crisper, 0 (the API's default, the
+          model's soft edge) to 100, about a pixel wide. Pair it with
+          ``single`` when the selection holds more than one part.
         """
         return self._send(
             r.select(
@@ -653,6 +671,10 @@ class Photos(BaseClient):
                 exclude=exclude,
                 box=box,
                 pick=pick,
+                single=single,
+                smooth=smooth,
+                shift=shift,
+                hardness=hardness,
                 mask=mask,
                 crop=crop,
                 padding=padding,
@@ -1344,6 +1366,10 @@ class AsyncPhotos(BaseClient):
         exclude: Union[Point, Sequence[Point], None] = None,
         box: Optional[Rect] = None,
         pick: Optional[Pick] = None,
+        single: Optional[bool] = None,
+        smooth: Optional[float] = None,
+        shift: Optional[float] = None,
+        hardness: Optional[float] = None,
         mask: Optional[bool] = None,
         crop: Optional[bool] = None,
         padding: Optional[int] = None,
@@ -1356,6 +1382,20 @@ class AsyncPhotos(BaseClient):
         ``point`` is one ``(x, y)`` on the object or several, ``exclude`` the
         points that must stay outside it, and ``box`` an
         ``(x, y, width, height)`` around it. Give ``point`` and/or ``box``.
+
+        - ``single``: treat everything selected as one object. The model can
+          see a bottle in front of its gift box as two objects and leave a
+          faint line where they meet, which ``hardness`` turns into a cut;
+          with ``single`` that line and gaps narrower than about 12 pixels on
+          a 2000 pixel photo are closed, and the inside is made opaque. The
+          outline stays where it was.
+        - ``smooth``: irons out ripples in the outline, 0 (the API's default)
+          to 10; from about 4 it rounds small corners.
+        - ``shift``: moves the outline, -10 to 10 pixels: inward when
+          negative, outward when positive.
+        - ``hardness``: makes the edge crisper, 0 (the API's default, the
+          model's soft edge) to 100, about a pixel wide. Pair it with
+          ``single`` when the selection holds more than one part.
         """
         return await self._send(
             r.select(
@@ -1364,6 +1404,10 @@ class AsyncPhotos(BaseClient):
                 exclude=exclude,
                 box=box,
                 pick=pick,
+                single=single,
+                smooth=smooth,
+                shift=shift,
+                hardness=hardness,
                 mask=mask,
                 crop=crop,
                 padding=padding,

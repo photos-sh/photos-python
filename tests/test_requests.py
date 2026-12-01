@@ -844,6 +844,22 @@ def test_select(api: Harness) -> None:
     assert (result.content, result.width, result.height) == (PNG, 64, 48)
 
 
+def test_select_as_one_object_with_a_crisp_edge(api: Harness) -> None:
+    api.run(
+        lambda c: c.select(
+            PNG, box=(40, 30, 400, 300), single=True, smooth=2, shift=-1.5, hardness=100
+        ),
+        image_response(),
+    )
+    assert query(api.request) == [
+        ("box", "40,30,400,300"),
+        ("single", "true"),
+        ("smooth", "2"),
+        ("shift", "-1.5"),
+        ("hardness", "100"),
+    ]
+
+
 def test_select_with_one_point(api: Harness) -> None:
     api.run(lambda c: c.select(PNG, point=(120, 80), exclude=(5, 6)), image_response())
     assert query(api.request) == [("point", "120,80"), ("exclude", "5,6")]

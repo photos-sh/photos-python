@@ -282,6 +282,11 @@ print(cup.score)  # how well the model thinks the selection fits, 0 to 1
 # More points add to the selection; exclude keeps something out of it.
 cup = photos.select("table.jpg", point=[(420, 310), (455, 280)], exclude=(300, 310))
 cup = photos.select("table.jpg", box=(350, 220, 180, 200), pick="largest")
+# A bottle in front of its gift box, as one object with a crisp edge:
+# single closes the line the model leaves where the two meet; hardness goes
+# from 0 (soft) to 100 (about a pixel); smooth and shift work as in
+# remove_background.
+lot = photos.select("lot.jpg", box=(150, 130, 1570, 1630), single=True, hardness=100)
 
 # The mask is what erase takes to remove the object.
 mask = photos.select("table.jpg", point=(420, 310), mask=True)
